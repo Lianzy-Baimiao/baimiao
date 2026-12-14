@@ -287,7 +287,7 @@ button:disabled {opacity:.5;cursor:default;}
 @media (max-width:760px) {
   .bar {height:56px;}
   .brand {font-size:20px;gap:4px;}
-  .brand img {width:29px;height:29px;}
+  .brand img {width:36px;height:36px;}
   nav {gap:20px;}
   nav .github svg:last-child,nav .github span {display:none;}
   [data-theme-toggle] {margin-left:-9px;}

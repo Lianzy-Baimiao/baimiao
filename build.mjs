@@ -55,13 +55,14 @@ ${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${
 <meta property="og:site_name" content="白描">
 <meta property="og:image" content="${esc(new URL('/assets/'+preview(p),site))}">
 <meta property="og:image:alt" content="${p.name} · ${esc(p.screens[(p.preview ?? 1)-1])}">
-<link rel="icon" type="image/svg+xml" href="${base}assets/mark.svg">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="${base}favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="${base}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="${base}style.css">
 <script defer src="${base}site.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="${base}" aria-label="白描首页"><img src="${base}assets/mark.svg" width="34" height="34" alt="">白描</a>
+<a class="brand" href="${base}" aria-label="白描首页"><img src="${base}assets/baimiao-cat.webp" width="42" height="42" alt="">白描</a>
 <nav aria-label="主导航">
 <a href="${base}#projects">全部软件</a>
 <button type="button" data-about>关于</button>
@@ -71,7 +72,7 @@ ${ext(author,icon('github')+'<span>GitHub</span>'+icon('out'),'github','白描�
 <main>${content}</main>
 <footer class="wrap"><span>© 白描 · Lianzy-Baimiao</span>${ext(author+'/baimiao','网站源码 '+icon('out'))}</footer>
 <dialog id="about" aria-labelledby="about-title">${close}
-<img src="${base}assets/mark.svg" width="40" height="40" alt="">
+<img src="${base}assets/baimiao-cat.webp" width="72" height="72" alt="白描的橘猫">
 <h2 id="about-title">你好，我是白描。</h2>
 <p>这里收录了我写的桌面软件。有些用来整理日程、处理图片，有些是为了听歌和玩《魔兽世界》。</p>
 <p>遇到问题或有新想法，欢迎在对应项目的 GitHub Issues 里告诉我。</p>
@@ -182,7 +183,7 @@ for (const p of projects) {
   for (const f of [logo(p), ...p.screens.map((_,i)=>slug(p)+(i+1)+'.webp')]) assert(existsSync('assets/'+f), f);
 }
 mkdirSync('dist',{recursive:true});
-for (const f of ['assets','site.js','style.css','_headers']) cpSync(f,'dist/'+f,{recursive:true});
+for (const f of ['assets','favicon.ico','site.js','style.css','_headers']) cpSync(f,'dist/'+f,{recursive:true});
 writeFileSync('dist/index.html',home());
 for (const p of projects) {
   const dir = 'dist/'+slug(p);

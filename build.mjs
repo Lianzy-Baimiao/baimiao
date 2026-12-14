@@ -11,7 +11,7 @@ const icons = {
   arrow: '<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />',
   'chevron-left': '<path d="m15 18-6-6 6-6" />',
   'chevron-right': '<path d="m9 18 6-6-6-6" />',
-  'chevron-down': '<path d="m6 9 6 6 6-6" />',
+  store: '<path d="M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />',
   'sun': '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />',
   'moon': '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',
   'monitor': '<rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" />',
@@ -87,16 +87,18 @@ const zoom = `<dialog id="zoom" aria-label="查看完整截图">
 </dialog>`;
 
 function actions(p, detail) {
-  const primary = p.warning ? '查看开发版' : p.android ? '下载<span>Windows 版</span>' : '下载最新版';
-  const more = [p.store && ext(p.store,icon('monitor')+'Microsoft Store'+icon('out')),
-    p.android && ext(p.android,icon('smartphone')+'Android 版'+icon('out'))].filter(Boolean);
+  const primary = p.store
+    ? ext(p.store,icon('store')+'微软商店','primary','从微软商店获取 '+p.name+' (Microsoft Store)')
+    : ext(p.download,icon('download')+(p.warning?'查看开发版':'下载最新版'),'primary');
+  const more = [
+    p.store && ext(p.download,icon('download')+(p.android?'Windows 安装包':'GitHub 下载'),'release'),
+    p.android && ext(p.android,icon('smartphone')+'Android 版','android')
+  ].filter(Boolean);
   return `<div class="actions">
-    <div class="downloads">
-      ${ext(p.download,icon('download')+primary,'primary',p.android ? '下载 Windows 版' : '')}
-      ${more.length ? `<details><summary aria-label="其他下载方式" title="其他下载方式">${icon('chevron-down')}</summary><div>${more.join('')}</div></details>` : ''}
-    </div>
+    ${primary}
     ${detail ? '' : `<a class="secondary" href="${slug(p)}/">了解详情 ${icon('arrow')}</a>`}
     ${ext(author+'/'+p.name,icon('github')+`<span>${detail ? 'GitHub' : '源码'}</span>`,'source',p.name+' GitHub 源码')}
+    ${more.length ? `<div class="alternates">${more.join('')}</div>` : ''}
   </div>`;
 }
 
@@ -113,7 +115,7 @@ function gallery(p,detail) {
       ${next}
     </div>
     <div class="switcher">
-      <div class="tabs" role="group" aria-label="选择截图">
+      <div class="tabs${p.screens.length>3?' compact':''}" role="group" aria-label="选择截图">
       ${p.screens.map((name,i)=>`<a href="${base}${slug(p)}${i+1}.webp" aria-current="${i===start}">${esc(name)}</a>`).join('')}
       </div>
       ${control('expand','expand','放大查看截图')}

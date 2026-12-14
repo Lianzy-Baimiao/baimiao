@@ -46,8 +46,8 @@ h3 {font-size:19px;line-height:1.4;}
 p {color:var(--copy);}
 svg {height:18px;width:18px;flex:none;vertical-align:middle;}
 img {display:block;max-width:100%;}
-button,summary {font:inherit;padding:0;cursor:pointer;border:0;background:none;}
-a,button,summary {
+button {font:inherit;padding:0;cursor:pointer;border:0;background:none;}
+a,button {
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -140,28 +140,14 @@ nav a,nav button,.crumb a,.crumb button {min-height:40px;}
 }
 .platform svg {width:16px;height:16px;}
 aside {margin:10px auto -5px;color:var(--warn);font-size:14px;max-width:56em;text-wrap:pretty;}
-.actions {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;font-size:15px;font-weight:500;}
-.downloads {position:relative;display:flex;border-radius:8px;box-shadow:0 3px 6px #1255cd24;}
-.primary,.secondary,.source,summary {border-radius:8px;height:44px;padding-inline:19px;white-space:nowrap;}
-.primary,summary {background:#1e5fee;color:white;}
-.primary:has(+ details) {border-radius:8px 0 0 8px;padding-right:15px;}
-summary {border-left:1px solid #ffffff47;border-radius:0 8px 8px 0;list-style:none;padding-inline:10px;}
-summary::-webkit-details-marker {display:none;}
-details[open] summary svg {transform:rotate(180deg);}
-details div {
-  position:absolute;
-  top:calc(100% + 7px);
-  left:0;
-  min-width:100%;
-  padding:5px;
-  width:max-content;
-  background:var(--page);
-  box-shadow:var(--shadow);
-  border:1px solid var(--line);
-  border-radius:8px;
-}
-details a {display:flex;justify-content:flex-start;padding:10px;gap:10px;font-size:14px;border-radius:5px;}
-details a svg:last-child {margin-left:auto;}
+.actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin-top:22px;font-size:15px;font-weight:500;}
+.primary,.secondary,.source {border-radius:8px;height:44px;padding-inline:19px;white-space:nowrap;}
+.primary {background:#1e5fee;color:white;box-shadow:0 3px 6px #1255cd24;}
+.alternates {display:flex;justify-content:center;align-items:center;flex-basis:100%;gap:24px;}
+.alternates a {font-size:14px;min-height:40px;color:var(--copy);}
+.alternates svg {width:16px;height:16px;}
+.alternates a:hover {color:var(--accent);text-decoration:underline;}
+.product:has(.alternates) .gallery {margin-top:12px;}
 .secondary,.source {
   background:var(--page);
   border:1px solid var(--line);
@@ -271,9 +257,9 @@ button:disabled {opacity:.5;cursor:default;}
 @media (hover:hover) {
   .brand:hover,nav a:hover,[data-about]:hover,.crumb :is(a,button):hover,.dock button:hover,.tabs a:hover,footer a:hover {color:var(--accent);}
   .dock button:hover img,.card:hover img {transform:translateY(-3px);}
-  .tool:not(:disabled):hover,.secondary:hover,.source:hover,details a:hover,.filters button[aria-pressed=false]:hover {color:var(--ink);background:var(--hover);}
+  .tool:not(:disabled):hover,.secondary:hover,.source:hover,.filters button[aria-pressed=false]:hover {color:var(--ink);background:var(--hover);}
   .viewer button:hover {box-shadow:var(--shadow);transform:scale(1.06);}
-  .primary:hover,summary:hover,details[open] summary {background:#104ece;}
+  .primary:hover {background:#104ece;}
   .card:hover {background:var(--field);}
   .card:hover h3,.card:hover svg {color:var(--accent);}
   .card:hover svg {transform:translateX(4px);}
@@ -315,7 +301,9 @@ button:disabled {opacity:.5;cursor:default;}
   .copy p {line-height:1.55;font-size:15px;gap:8px;margin-top:10px;text-wrap:balance;}
   .actions {font-size:14px;gap:8px;margin-top:19px;}
   .primary,.secondary,.source {padding-inline:13px;gap:5px;}
-  .primary:has(+ details) {padding-right:10px;}
+  .actions:has(.alternates) {row-gap:2px;}
+  .product:has(.alternates) .gallery {margin-top:6px;}
+  .tabs.compact {gap:12px;font-size:13px;}
   .source span {display:none;}
   .source {width:44px;}
   .gallery {margin-top:25px;}
@@ -342,7 +330,6 @@ button:disabled {opacity:.5;cursor:default;}
   .zoomBar span {font-size:13px;}
 }
 @media (max-width:510px) {
-  .primary span {display:none;}
   .dock button:last-child {font-size:10px;}
   .dock button:last-child img {margin-bottom:3px;}
   .copy :is(h1,h2) {font-size:36px;}
@@ -371,8 +358,9 @@ button:disabled {opacity:.5;cursor:default;}
   .product {padding-block:17px 9px;}
   .actions {font-size:13px;margin-top:14px;}
   .actions svg {width:16px;}
-  .primary,.secondary,.primary:has(+ details) {padding-inline:8px;}
-  summary {padding-inline:8px;}
+  .primary,.secondary {padding-inline:8px;}
+  .tabs.compact {gap:8px;font-size:12px;}
+  .alternates a {font-size:13px;min-height:36px;}
   .source {width:38px;}
   .gallery {margin-top:17px;}
   .switcher {margin-top:6px;}

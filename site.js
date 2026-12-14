@@ -92,20 +92,6 @@ if (dock) {
   };
 }
 
-function dismissMenu(event) {
-  const menu = $('details[open]');
-  if (menu && !menu.contains(event.target)) menu.open = false;
-}
-document.addEventListener('click', dismissMenu);
-document.addEventListener('focusin', dismissMenu);
-document.addEventListener('keydown',event => {
-  const menu = $('details[open]');
-  if (menu && event.key === 'Escape') {
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  }
-});
-
 function onSwipe(area,move) {
   let start;
   area.addEventListener('touchstart',event => {

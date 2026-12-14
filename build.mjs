@@ -9,7 +9,16 @@ const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;'
 // Lucide paths, with license in assets/Lucide-LICENSE.txt. GitHub retains its brand mark.
 const icons = {
   arrow: '<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />',
-  down: '<path d="M12 5v14" /><path d="m19 12-7 7-7-7" />',
+  'chevron-left': '<path d="m15 18-6-6 6-6" />',
+  'chevron-right': '<path d="m9 18 6-6-6-6" />',
+  'chevron-down': '<path d="m6 9 6 6 6-6" />',
+  'sun': '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />',
+  'moon': '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',
+  'monitor': '<rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" />',
+  'smartphone': '<rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" />',
+  'zoom-in': '<circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" />',
+  'zoom-out': '<circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="8" x2="14" y1="11" y2="11" />',
+  'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" />',
   out: '<path d="M7 7h10v10" /><path d="M7 17 17 7" />',
   back: '<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />',
   share: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" />',
@@ -18,12 +27,20 @@ const icons = {
   close: '<path d="M18 6 6 18" /><path d="m6 6 12 12" />',
   github: '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56V20.6c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.49.12-3.09 0 0 .98-.32 3.2 1.19a11.03 11.03 0 0 1 5.83 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>'
 };
-const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
 const slug = p => p.name.toLowerCase();
 const logo = p => slug(p)+(p.name==='WowAltBoard'?'.svg':'.webp');
-const ext = (href, text, cls='') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
-const close = `<button type="button" class="close" aria-label="关闭" title="关闭" data-close>${icon('close')}</button>`;
-function page(title, description, content, base='./', image='landscape.webp', path='/') {
+const ext = (href, text, cls='', label='') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}" title="${esc(label)}"` : ''}>${text}</a>`;
+const featured = [...projects].sort((a,b) => Number(b.name === 'FluentCal') - Number(a.name === 'FluentCal'));
+const preview = p => slug(p) + (p.preview ?? 1) + '.webp';
+const control = (action, key, label) =>
+  `<button type="button" class="tool" data-${action} aria-label="${label}" title="${label}">${icon(key)}</button>`;
+const close = control('close','close','关闭');
+const previous = control('prev','chevron-left','上一张截图');
+const next = control('next','chevron-right','下一张截图');
+
+function page(title, description, content, base='./', p=featured[0], path='/') {
+  const url = path && esc(new URL(path,site));
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -34,27 +51,27 @@ function page(title, description, content, base='./', image='landscape.webp', pa
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-${path ? `<link rel="canonical" href="${esc(new URL(path,site))}"><meta property="og:url" content="${esc(new URL(path,site))}">` : ''}
+${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` : ''}
 <meta property="og:site_name" content="白描">
-${site ? `<meta property="og:image" content="${esc(new URL('/assets/'+image,site))}">` : ''}
+<meta property="og:image" content="${esc(new URL('/assets/'+preview(p),site))}">
+<meta property="og:image:alt" content="${p.name} · ${esc(p.screens[(p.preview ?? 1)-1])}">
 <link rel="icon" type="image/svg+xml" href="${base}assets/mark.svg">
-<link rel="preload" href="${base}assets/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}style.css">
 <script defer src="${base}site.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="${base}" aria-label="白描首页"><img src="${base}assets/mark.svg" width="40" height="36" alt="">白描<span lang="en">Baimiao</span></a>
+<a class="brand" href="${base}" aria-label="白描首页"><img src="${base}assets/mark.svg" width="34" height="34" alt="">白描</a>
 <nav aria-label="主导航">
-<a href="${base}#projects">作品集</a>
+<a href="${base}#projects">全部软件</a>
 <button type="button" data-about>关于</button>
-${ext(author,'GitHub'+icon('out'),'github')}
+${ext(author,icon('github')+'<span>GitHub</span>'+icon('out'),'github','白描的 GitHub')}
+<button type="button" class="tool" aria-label="切换主题" data-theme-toggle hidden>${icon('moon')}${icon('sun')}</button>
 </nav></div></header>
 <main>${content}</main>
-<div class="space" aria-hidden="true"></div>
 <footer class="wrap"><span>© 白描 · Lianzy-Baimiao</span>${ext(author+'/baimiao','网站源码 '+icon('out'))}</footer>
 <dialog id="about" aria-labelledby="about-title">${close}
-<img src="${base}assets/brush.webp" width="88" alt="">
+<img src="${base}assets/mark.svg" width="40" height="40" alt="">
 <h2 id="about-title">你好，我是白描。</h2>
 <p>这里收录了我写的桌面软件。有些用来整理日程、处理图片，有些是为了听歌和玩《魔兽世界》。</p>
 <p>遇到问题或有新想法，欢迎在对应项目的 GitHub Issues 里告诉我。</p>
@@ -63,52 +80,95 @@ ${ext(author,icon('github')+' Lianzy-Baimiao '+icon('out'),'github')}
 </body></html>\n`;
 }
 
+const zoom = `<dialog id="zoom" aria-label="查看完整截图">
+<div class="zoomBar">${previous}<span aria-live="polite"></span>${next}
+<button type="button" class="tool" data-scale aria-label="原始尺寸" title="原始尺寸">${icon('zoom-in')}${icon('zoom-out')}</button>${close}</div>
+<div class="pan"><img alt=""><p role="status" hidden>截图暂时无法显示</p></div>
+</dialog>`;
+
+function actions(p, detail) {
+  const primary = p.warning ? '查看开发版' : p.android ? '下载<span>Windows 版</span>' : '下载最新版';
+  const more = [p.store && ext(p.store,icon('monitor')+'Microsoft Store'+icon('out')),
+    p.android && ext(p.android,icon('smartphone')+'Android 版'+icon('out'))].filter(Boolean);
+  return `<div class="actions">
+    <div class="downloads">
+      ${ext(p.download,icon('download')+primary,'primary',p.android ? '下载 Windows 版' : '')}
+      ${more.length ? `<details><summary aria-label="其他下载方式" title="其他下载方式">${icon('chevron-down')}</summary><div>${more.join('')}</div></details>` : ''}
+    </div>
+    ${detail ? '' : `<a class="secondary" href="${slug(p)}/">了解详情 ${icon('arrow')}</a>`}
+    ${ext(author+'/'+p.name,icon('github')+`<span>${detail ? 'GitHub' : '源码'}</span>`,'source',p.name+' GitHub 源码')}
+  </div>`;
+}
+
+function gallery(p,detail) {
+  const base = detail ? '../assets/' : 'assets/';
+  const start = (p.preview ?? 1)-1;
+  return `<div class="gallery" aria-label="${p.name} 界面预览" role="group">
+    <div class="viewer">
+      ${previous}
+      <a class="frame" href="${base}${preview(p)}" title="放大查看截图" aria-label="放大查看截图">
+        <img src="${base}${preview(p)}" alt="${p.name} · ${esc(p.screens[start])}" ${detail || p===featured[0] ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      </a>
+      <div class="unavailable" role="status" hidden>截图暂时无法显示<button type="button" data-retry>${icon('refresh-cw')}重新加载</button></div>
+      ${next}
+    </div>
+    <div class="switcher">
+      <div class="tabs" role="group" aria-label="选择截图">
+      ${p.screens.map((name,i)=>`<a href="${base}${slug(p)}${i+1}.webp" aria-current="${i===start}">${esc(name)}</a>`).join('')}
+      </div>
+      ${control('expand','expand','放大查看截图')}
+    </div>
+  </div>`;
+}
+
+function showcase(p,detail=false) {
+  const id = slug(p);
+  const base = detail ? '../' : './';
+  const heading = detail ? 'h1' : 'h2';
+  return `<section class="product" data-name="${p.name}"
+    ${detail ? '' : `role="tabpanel" id="show-${id}" aria-labelledby="tab-${id}" ${p===featured[0]?'':'hidden'}`}>
+    <div class="copy">
+      <${heading}>${detail ? `<img src="${base}assets/${logo(p)}" width="50" height="50" alt="">` : ''}${p.name}</${heading}>
+      <p>${esc(detail ? p.tagline : p.cover)}<span class="platform">${icon('monitor')}${esc(p.platforms)}</span></p>
+      ${p.warning ? `<aside>${esc(p.warning)}</aside>` : ''}
+      ${actions(p,detail)}
+    </div>
+    ${gallery(p,detail)}
+  </section>`;
+}
+
 function card(p) {
-  const id=slug(p);
-  return `<a class="card ${id}" data-group="${esc(p.group)}" href="${id}/">
-  <img class="art" src="assets/${id}-preview.webp" alt="" width="600" height="384">
-  <div class="caption"><div class="title"><h3>${p.name}</h3><span>${esc(p.category)}</span></div>
-  <p>${esc(p.cover)}</p></div>${icon('arrow')}</a>`;
+  return `<a class="card" data-group="${esc(p.group)}" href="${slug(p)}/">
+  <img src="assets/${logo(p)}" width="46" height="46" alt="">
+  <div class="caption"><h3>${p.name} <span>${esc(p.category)}</span></h3>
+  <p>${esc(p.cover)}</p></div><span class="os">${esc(p.platforms)}</span>${icon('arrow')}</a>`;
 }
 function home() {
-  return page('白描 · 桌面软件作品集',projects.map(p=>p.name+' '+p.category).join('、')+'。查看功能介绍、使用方法和下载地址。',`
-<section class="hero"><div class="wrap intro">
-<h1><img src="assets/brush.webp" width="1050" height="480" alt="白描"><span class="seal" aria-hidden="true">印</span></h1>
-<p>写给自己用的桌面软件，也分享给你。</p>
-<a href="#projects" class="primary"><span>浏览作品</span>${icon('down')}</a>
-</div></section>
+  return page('白描 · 桌面软件',projects.map(p=>p.name+' '+p.category).join('、')+'。查看界面、功能和下载地址。',`
+<h1 class="sr">白描 · 桌面软件</h1>
+<div class="dock" role="tablist" aria-label="选择软件" hidden>
+${featured.map((p,i)=>`<button type="button" role="tab" aria-controls="show-${slug(p)}" id="tab-${slug(p)}" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><img src="assets/${logo(p)}" width="30" height="30" alt="">${p.name}</button>`).join('')}
+</div>
+<div class="stage"><canvas aria-hidden="true"></canvas>
+${featured.map(p=>showcase(p)).join('\n')}</div>
 <section id="projects" class="wrap">
-<div class="sectionbar"><h2>作品集<small aria-live="polite">${String(projects.length).padStart(2,'0')}</small></h2>
+<div class="sectionbar"><h2>全部软件<small aria-live="polite">${String(projects.length).padStart(2,'0')}</small></h2>
 <div class="filters" role="group" aria-label="按分类筛选" hidden>
 ${['全部', ...groups].map((g,i)=>`<button type="button" aria-pressed="${!i}">${esc(g)}</button>`).join('')}
 </div></div>
-<div class="cards">${projects.map(card).join('\n')}</div></section>`);
+<div class="cards">${featured.map(card).join('\n')}</div></section>`+zoom);
 }
 function detail(p) {
-  const id = slug(p);
-  const repo = author+'/'+p.name;
   return page(p.name+' · '+p.category+' | 白描',p.summary,`
-<article class="wrap ${id}">
-<div class="crumb"><a href="../#projects">${icon('back')} 全部作品</a><button type="button" id="share">${icon('share')}<span aria-live="polite">复制链接</span></button></div>
-<div class="lead">
-<div class="copy">
-<h1>${p.name}</h1>
-<p class="platform">${esc(p.category)}<i></i>${esc(p.platforms)}</p>
-<h2>${esc(p.tagline)}</h2><p>${esc(p.summary)}</p>
-${p.warning?`<aside>${esc(p.warning)}</aside>`:''}
-<div class="buttons">${ext(p.download,icon('download')+(p.warning?'查看开发版':'下载最新版'),'primary')}${ext(repo,icon('github')+' GitHub','secondary')}</div>
-<div class="other">${p.store?ext(p.store,'Microsoft Store '+icon('out')):''}${p.android?ext(p.android,'Android 版 '+icon('out')):''}</div>
-</div>
-<div class="gallery">
-<a href="../assets/${id}1.webp" class="frame" aria-label="放大查看原色截图" title="放大查看原色截图"><img src="../assets/${id}1.webp" alt="${p.name} · ${esc(p.screens[0])}"><span>${icon('expand')}</span></a>
-<p class="unavailable" role="status" hidden>截图暂时无法显示。</p>
-<div class="tabs" role="group" aria-label="界面预览">${p.screens.map((name,i)=>`<a href="../assets/${id}${i+1}.webp" aria-current="${!i}">${esc(name)}</a>`).join('')}</div>
-</div></div>
-<div class="space" aria-hidden="true"></div><section class="features"><h2>主要功能</h2><div>${p.features.map(([name,text])=>`<div><h3>${esc(name)}</h3><p>${esc(text)}</p></div>`).join('')}</div></section>
-<div class="space" aria-hidden="true"></div><section class="steps"><h2>快速上手</h2><ol>${p.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
-${ext(repo+'/issues','反馈问题 '+icon('out'))}</section>
-</article>
-<dialog id="zoom" aria-label="查看完整截图">${close}<img alt=""></dialog>`,'../',id+'1.webp', '/'+id+'/');
+<article>
+<div class="wrap crumb"><a href="../#projects">${icon('back')} 全部软件</a><button type="button" id="share" hidden>${icon('share')}<span aria-live="polite">复制链接</span></button></div>
+<div class="stage"><canvas aria-hidden="true"></canvas>${showcase(p,true)}</div>
+<div class="wrap">
+<section class="features"><h2>${esc(p.category)}</h2><p>${esc(p.summary)}</p>
+<div class="columns">${p.features.map(([name,text])=>`<div><h3>${esc(name)}</h3><p>${esc(text)}</p></div>`).join('')}</div></section>
+<section class="steps"><h2>快速上手</h2><ol>${p.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
+${ext(author+'/'+p.name+'/issues','反馈问题 '+icon('out'))}</section>
+</div></article>`+zoom,'../',p, '/'+slug(p)+'/');
 }
 
 assert(projects.length && new Set(projects.map(slug)).size===projects.length);
@@ -116,7 +176,8 @@ for (const p of projects) {
   assert(/^[A-Za-z0-9-]+$/.test(p.name));
   assert(p.download===author+'/'+p.name+'/releases/latest');
   for (const link of [p.store,p.android].filter(Boolean)) assert(['https://apps.microsoft.com','https://github.com'].includes(new URL(link).origin));
-  for (const f of [logo(p),slug(p)+'-preview.webp', ...p.screens.map((_,i)=>slug(p)+(i+1)+'.webp')]) assert(existsSync('assets/'+f), f);
+  assert(p.screens[(p.preview ?? 1)-1], 'Missing preview for '+p.name);
+  for (const f of [logo(p), ...p.screens.map((_,i)=>slug(p)+(i+1)+'.webp')]) assert(existsSync('assets/'+f), f);
 }
 mkdirSync('dist',{recursive:true});
 for (const f of ['assets','site.js','style.css','_headers']) cpSync(f,'dist/'+f,{recursive:true});
@@ -126,7 +187,7 @@ for (const p of projects) {
   mkdirSync(dir,{recursive:true});
   writeFileSync(dir+'/index.html',detail(p));
 }
-writeFileSync('dist/404.html', page('页面未找到 | 白描','返回白描作品集','<div class="wrap missing"><h1>找不到这个页面</h1><a class="primary" href="/#projects">返回作品集</a></div>','/',undefined,null));
+writeFileSync('dist/404.html', page('页面未找到 | 白描','返回白描软件库','<div class="wrap missing"><h1>找不到这个页面</h1><a class="primary" href="/#projects">返回软件库</a></div>','/',undefined,null));
 console.log(`Built home, ${projects.length} project pages and 404.`);
 const urls = ['/',...projects.map(p => '/'+slug(p)+'/')];
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>`  <url><loc>${esc(new URL(path,site))}</loc></url>`).join('\n')+'\n</urlset>\n');

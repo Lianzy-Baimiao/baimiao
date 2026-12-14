@@ -27,7 +27,8 @@
     "store": "https://apps.microsoft.com/detail/9PCG7D394JFC",
     "download": "https://github.com/Lianzy-Baimiao/LiteView/releases/latest",
     "group": "图像影音",
-    "cover": "逐帧看动图，给截图标注、打码。",
+    "cover": "轻量看图，逐帧查看动图，给截图标注与打码。",
+    "preview": 3,
     "screens": [
       "看图",
       "编辑",
@@ -62,7 +63,8 @@
     "store": "https://apps.microsoft.com/store/detail/9NTT06453DG5?cid=DevShareMCLPCB",
     "download": "https://github.com/Lianzy-Baimiao/FluentCal/releases/latest",
     "group": "桌面工具",
-    "cover": "在桌面月历和甘特图里安排待办与工期。",
+    "cover": "在桌面月历里记待办，用甘特图安排工期。",
+    "preview": 2,
     "screens": [
       "桌面月历",
       "甘特图",
@@ -97,7 +99,7 @@
     "download": "https://github.com/Lianzy-Baimiao/LiteTray/releases/latest",
     "store": "",
     "group": "桌面工具",
-    "cover": "把托盘图标和自定义时钟带到每块屏幕。",
+    "cover": "把托盘图标和自定义时钟带到兼容的副屏。",
     "screens": [
       "日历与天气",
       "时钟外观",

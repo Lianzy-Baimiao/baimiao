@@ -1,4 +1,4 @@
-# 白描 · 桌面应用
+# [白描 · 桌面应用](https://baimiao-46q.pages.dev/)
 
 LiteView、FluentCal、LiteTray、AirPlay3 和 WowAltBoard 的中文介绍站。项目图标与界面预览取自各项目公开仓库，软件包由各自的 GitHub Releases 或 Microsoft Store 提供。
 

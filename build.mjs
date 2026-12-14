@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 
 const author = 'https://github.com/Lianzy-Baimiao';
 const projects = JSON.parse(readFileSync('projects.json', 'utf8'));
-const site = process.env.SITE_URL || process.env.CF_PAGES_URL;
+const site = process.env.SITE_URL || 'https://baimiao-46q.pages.dev';
 const groups = [...new Set(projects.map(p => p.group))];
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons = {
@@ -21,7 +21,7 @@ const slug = p => p.name.toLowerCase();
 const logo = p => slug(p)+(p.name==='WowAltBoard'?'.svg':'.webp');
 const ext = (href, text, cls='') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
 const close = `<button type="button" class="close" aria-label="关闭" data-close>${icon('close')}</button>`;
-function page(title, description, content, base='./', image='landscape.webp') {
+function page(title, description, content, base='./', image='landscape.webp', path='/') {
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -32,6 +32,7 @@ function page(title, description, content, base='./', image='landscape.webp') {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
+${path ? `<link rel="canonical" href="${esc(new URL(path,site))}"><meta property="og:url" content="${esc(new URL(path,site))}">` : ''}
 <meta property="og:site_name" content="白描">
 ${site ? `<meta property="og:image" content="${esc(new URL('/assets/'+image,site))}">` : ''}
 <link rel="icon" type="image/svg+xml" href="${base}assets/mark.svg">
@@ -101,7 +102,7 @@ ${p.warning?`<aside>${esc(p.warning)}</aside>`:''}
 <section class="steps"><h2>快速上手</h2><ol>${p.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
 ${ext(repo+'/issues','反馈问题 '+icon('out'))}</section>
 </article>
-<dialog id="zoom" aria-label="查看完整截图">${close}<img alt=""></dialog>`,'../',id+'1.webp');
+<dialog id="zoom" aria-label="查看完整截图">${close}<img alt=""></dialog>`,'../',id+'1.webp', '/'+id+'/');
 }
 
 assert(projects.length && new Set(projects.map(slug)).size===projects.length);
@@ -119,5 +120,8 @@ for (const p of projects) {
   mkdirSync(dir,{recursive:true});
   writeFileSync(dir+'/index.html',detail(p));
 }
-writeFileSync('dist/404.html', page('页面未找到 | 白描','返回白描作品集','<div class="wrap missing"><h1>找不到这个页面</h1><a class="primary" href="/#projects">返回作品集</a></div>','/'));
+writeFileSync('dist/404.html', page('页面未找到 | 白描','返回白描作品集','<div class="wrap missing"><h1>找不到这个页面</h1><a class="primary" href="/#projects">返回作品集</a></div>','/',undefined,null));
 console.log(`Built home, ${projects.length} project pages and 404.`);
+const urls = ['/',...projects.map(p => '/'+slug(p)+'/')];
+writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>`  <url><loc>${esc(new URL(path,site))}</loc></url>`).join('\n')+'\n</urlset>\n');
+writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${new URL('/sitemap.xml', site)}\n`);

@@ -27,7 +27,7 @@
     "store": "https://apps.microsoft.com/detail/9PCG7D394JFC",
     "download": "https://github.com/Lianzy-Baimiao/LiteView/releases/latest",
     "group": "图像影音",
-    "cover": "轻量看图，支持动图逐帧查看、标注与打码。",
+    "cover": "逐帧看动图，给截图标注、打码。",
     "screens": [
       "看图",
       "编辑",
@@ -133,7 +133,7 @@
     "download": "https://github.com/Lianzy-Baimiao/AirPlay3/releases/latest",
     "store": "",
     "group": "图像影音",
-    "cover": "重现经典播放条，听本地音乐、看同步歌词。",
+    "cover": "用经典播放条听歌、看同步歌词。",
     "screens": [
       "播放面板",
       "同步歌词",

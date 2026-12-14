@@ -34,11 +34,21 @@ if ($('.filters')) {
 if ($('.gallery')) {
   const frame = $('.frame');
   const screenshot = $('.frame img');
+  const updatePreview = () => {
+    const failed = screenshot.complete && !screenshot.naturalWidth;
+    frame.setAttribute('aria-busy', String(!screenshot.complete));
+    frame.hidden = failed;
+    $('.unavailable').hidden = !failed;
+  };
+  screenshot.addEventListener('load', updatePreview);
+  screenshot.addEventListener('error', updatePreview);
+  updatePreview();
   for (const link of $$('.tabs a')) {
     link.onclick = event => {
       event.preventDefault();
       for (const tab of $$('.tabs a')) tab.setAttribute('aria-current',String(tab===link));
       frame.href = screenshot.src = link.href;
+      updatePreview();
       screenshot.alt = $('h1').textContent+' · '+link.textContent;
     };
   }
@@ -51,7 +61,7 @@ if ($('.gallery')) {
   $('#zoom img').onclick = () => $('#zoom').close();
   let timer;
   $('#share').onclick = async () => {
-    const address = location.href.split(/[?#]/)[0];
+    const address = $('link[rel="canonical"]')?.href || location.href.split(/[?#]/)[0];
     try {
       await navigator.clipboard.writeText(address);
       $('#share span').textContent='已复制';

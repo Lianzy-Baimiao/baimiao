@@ -1,0 +1,177 @@
+[
+  {
+    "name": "LiteView",
+    "category": "轻量看图",
+    "platforms": "Windows · macOS · Linux",
+    "tagline": "看图、标注、打码，一个窗口就够了。",
+    "summary": "用方向键翻看整个文件夹，滚动鼠标放大细节。分享截图前，可以直接加上箭头、写下说明，再遮住需要保密的部分。",
+    "features": [
+      [
+        "连续翻图",
+        "按住方向键连续翻图。锁定缩放比例，就能在几张相似的图片之间比较细节。"
+      ],
+      [
+        "逐帧看动图",
+        "暂停 GIF、APNG 或动态 WebP，前后逐帧查看，把喜欢的一帧单独导出。"
+      ],
+      [
+        "打码与标注",
+        "用画笔或选框给静态图片打码。保存时会移除 EXIF 和内嵌缩略图，减少原始信息泄露。"
+      ]
+    ],
+    "steps": [
+      "按系统选择安装包。优先支持 Windows 10/11 x64，macOS 和 Linux 版尚未完成真机验证。",
+      "按 Ctrl+O 打开图片，或用 Ctrl+V 粘贴截图。",
+      "按 E 编辑静态图片，按 M 打码，确认遮挡范围后按 Ctrl+S 保存。"
+    ],
+    "store": "https://apps.microsoft.com/detail/9PCG7D394JFC",
+    "download": "https://github.com/Lianzy-Baimiao/LiteView/releases/latest",
+    "group": "图像影音",
+    "cover": "轻量看图，支持动图逐帧查看、标注与打码。",
+    "screens": [
+      "看图",
+      "编辑",
+      "打码"
+    ]
+  },
+  {
+    "name": "FluentCal",
+    "category": "桌面日历",
+    "platforms": "Windows · Android",
+    "tagline": "在日历里记下待办，在甘特图里排好工期。",
+    "summary": "同一份任务可以按月浏览、列成清单，也可以在甘特图里拖动排期。无需注册账号，离线也能安排日程。",
+    "features": [
+      [
+        "月历与待办",
+        "查看农历、节气和节假日。暂时没定日期的任务可以先放进清单，完成后再回看实际完成日。"
+      ],
+      [
+        "拖动排期",
+        "在甘特图里拖动任务、调整进度、查看前后依赖，还可以把计划导出为 PNG 或 SVG。"
+      ],
+      [
+        "跨设备查看",
+        "Android 客户端支持离线编辑和提醒。开启网页查看后，也能在本机或局域网浏览器里只读访问。"
+      ]
+    ],
+    "steps": [
+      "在 Windows 10 1809 或更高版本的 x64 电脑上安装桌面版。",
+      "双击日期或按 Ctrl+Alt+N 新建任务，右键任务可分组、改色或标记完成。",
+      "切换到甘特图拖动任务，排好工期后按 Ctrl+Alt+D 收起日历。"
+    ],
+    "store": "https://apps.microsoft.com/store/detail/9NTT06453DG5?cid=DevShareMCLPCB",
+    "download": "https://github.com/Lianzy-Baimiao/FluentCal/releases/latest",
+    "group": "桌面工具",
+    "cover": "在桌面月历和甘特图里安排待办与工期。",
+    "screens": [
+      "桌面月历",
+      "甘特图",
+      "深色模式"
+    ],
+    "android": "https://github.com/Lianzy-Baimiao/FluentCal/releases/tag/android-latest"
+  },
+  {
+    "name": "LiteTray",
+    "category": "多屏托盘",
+    "platforms": "Windows 11 x64",
+    "tagline": "在副屏也能用上熟悉的托盘和时钟。",
+    "summary": "把主屏的托盘图标带到副屏，自定义任务栏时间和日期的排版。点击时钟就能查看日历、天气和当天的安排。",
+    "features": [
+      [
+        "多屏托盘",
+        "在兼容的副屏上同步主屏托盘图标的顺序和显隐状态，也可以单独启用时钟。"
+      ],
+      [
+        "自定义时钟",
+        "选择单行或双行布局，调整字体、颜色和对齐方式，还能把天气写进时钟模板。"
+      ],
+      [
+        "日历与提醒",
+        "在日历里查看小时预报和节假日，记录待办与纪念日。需要时可以把日历拖出来，保持展开。"
+      ]
+    ],
+    "steps": [
+      "如需试用，在 Windows 11 x64 测试机上安装，先打开「设置 → 兼容性」查看功能限制。",
+      "按兼容性结果选择可用功能，在「时钟设置」调整样式，或在「多屏托盘」选择屏幕。"
+    ],
+    "download": "https://github.com/Lianzy-Baimiao/LiteTray/releases/latest",
+    "store": "",
+    "group": "桌面工具",
+    "cover": "把托盘图标和自定义时钟带到每块屏幕。",
+    "screens": [
+      "日历与天气",
+      "时钟外观",
+      "日程设置"
+    ],
+    "warning": "开发版可能导致资源管理器崩溃重启，任务栏与桌面会短暂消失。请勿在需要稳定运行的电脑上使用。"
+  },
+  {
+    "name": "AirPlay3",
+    "category": "本地音乐",
+    "platforms": "Windows x64",
+    "tagline": "让经典的半透明播放条回到桌面。",
+    "summary": "用 Rust 重新实现 2012 年前后的国产音乐播放器 AirPlay3。拖入本地曲库，展开歌词和均衡器，或只留一条小小的播放条。",
+    "features": [
+      [
+        "磁吸面板",
+        "播放条、歌词、均衡器和歌单可以拆开摆放。把面板拖近就能自动对齐，拖动播放条可整组移动。"
+      ],
+      [
+        "同步歌词",
+        "关联本地歌词，或手动搜索并预览在线歌词。桌面歌词可调字号与配色，锁定后鼠标可直接穿透。"
+      ],
+      [
+        "找歌与调音",
+        "用拼音首字母搜索曲库，按音乐风格切换均衡器预设，也可手动微调十个频段。"
+      ]
+    ],
+    "steps": [
+      "下载 Windows x64 安装包，或解压便携版 ZIP，打开 AirPlay3。",
+      "拖入本地音乐文件或文件夹，选择一首歌播放。",
+      "双击播放条空白处切换到迷你条，再双击即可回到完整界面。"
+    ],
+    "download": "https://github.com/Lianzy-Baimiao/AirPlay3/releases/latest",
+    "store": "",
+    "group": "图像影音",
+    "cover": "重现经典播放条，听本地音乐、看同步歌词。",
+    "screens": [
+      "播放面板",
+      "同步歌词",
+      "主题配色"
+    ]
+  },
+  {
+    "name": "WowAltBoard",
+    "category": "魔兽多角色看板",
+    "platforms": "Windows 10 / 11",
+    "tagline": "一张表看清所有角色的本周进度。",
+    "summary": "把《魔兽世界》插件保存在电脑里的角色数据汇总到本地看板。跨战网账号和服务器对照大秘境、宝库与装备，看看这周还有哪个角色没打完。",
+    "features": [
+      [
+        "横向对比",
+        "按装等、评分或金币排序，拖动表头调整列的顺序。常用的列和布局可以保存下来。"
+      ],
+      [
+        "角色详情",
+        "点开一行，查看各副本最佳记录、宝库档位和装备槽位，还能对照参考配装与天赋。"
+      ],
+      [
+        "每周回顾",
+        "按游戏周追踪评分、装等和宝库进度的变化，按当前视图导出 Excel、CSV 或打印为 PDF。"
+      ]
+    ],
+    "steps": [
+      "在游戏中安装并启用必需的 AlterEgo 插件。需要查看专业信息时，可另装 BagSync。",
+      "逐个登录想查看的角色，输入 /reload 或退出游戏，让插件保存数据。",
+      "下载 WowAltBoard-vX.Y.Z.zip 完整包，解压到可写目录，双击「魔兽看板.exe」自动扫描。"
+    ],
+    "download": "https://github.com/Lianzy-Baimiao/WowAltBoard/releases/latest",
+    "store": "",
+    "group": "游戏辅助",
+    "cover": "跨账号对比魔兽角色的装备和每周进度。",
+    "screens": [
+      "角色总览",
+      "配装对比"
+    ]
+  }
+]

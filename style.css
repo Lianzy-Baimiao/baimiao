@@ -259,9 +259,11 @@ dialog::backdrop {background:#080d18a8;backdrop-filter:blur(5px);}
 #zoom {width:fit-content;max-width:96vw;max-height:96vh;max-height:96dvh;overflow:hidden;}
 .zoomBar {display:flex;align-items:center;gap:6px;padding:6px 10px;}
 .zoomBar span {font-size:14px;flex:auto;text-align:center;}
-.pan {max-height:calc(96dvh - 70px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;}
+.pan {position:relative;max-height:calc(96dvh - 70px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;}
 .pan img {max-width:min(95vw,1800px);max-height:calc(96dvh - 70px);margin:auto;cursor:zoom-in;}
 .pan p {padding:40px;}
+.pan[aria-busy=true] img {visibility:hidden;}
+.pan[aria-busy=true] p {position:absolute;inset:0;display:grid;place-items:center;}
 #zoom.actual img {max-width:none;max-height:none;cursor:zoom-out;}
 #zoom.actual .pan {touch-action:auto;}
 #zoom.actual [data-scale] svg:first-child, #zoom:not(.actual) [data-scale] svg:last-child {display:none;}

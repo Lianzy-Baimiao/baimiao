@@ -205,9 +205,12 @@ if (zoom) {
       frame.setAttribute('aria-busy', String(!shot.complete));
       find('.unavailable').hidden = !failed;
       if (zoom.open && !gallery.closest('[hidden]')) {
-        scale.disabled = failed;
-        enlarged.hidden = !shot.complete || failed;
-        pan.querySelector('p').hidden = !failed;
+        const status = pan.querySelector('p');
+        scale.disabled = failed || !shot.complete;
+        pan.setAttribute('aria-busy', String(!shot.complete));
+        enlarged.hidden = failed;
+        status.hidden = !scale.disabled;
+        status.textContent = failed ? '截图暂时无法显示' : '正在加载截图…';
         caption.textContent = shot.alt;
         if (shot.complete && !failed) {
           enlarged.alt = shot.alt;
